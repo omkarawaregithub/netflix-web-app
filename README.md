@@ -2,7 +2,7 @@
 # Netflix- DevSecOps CI/CD Pipeline
 
 
-<img width="1536" height="1024" alt="Netflix-CICD-Workflow" src="https://github.com/Netflix Web App DevSecOps Pipeline.png" />
+<img width="1536" height="1024" alt="Netflix-CICD-Workflow" src="https://raw.githubusercontent.com/omkarawaregithub/netflix-web-app/refs/heads/main/Netflix%20Web%20App%20DevSecOps%20Pipeline.png" />
 
 
 ##  Project Overview
