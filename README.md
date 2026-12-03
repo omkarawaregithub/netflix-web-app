@@ -113,7 +113,7 @@ Before running this project, install:
 ### Clone Repository
 
 ```bash
-git clone https://github.com/your-username/Netflix-Clone.git
+git clone https://github.com/omkarawaregithub/Netflix-Web-APP.git
 cd Netflix-Clone
 ```
 ### Configure Jenkins
@@ -176,7 +176,7 @@ Through this project, I gained practical experience in:
 
 ## Author
 
-**Chaitali Kale**
+**Omkar Aware**
 
 Aspiring DevSecOps Engineer passionate about CI/CD automation, Cloud, Docker, Kubernetes, and DevSecOps.
 

@@ -6,7 +6,7 @@ pipeline {
 
         SCANNER_HOME = tool 'sonar-scanner'
 
-        IMAGE_NAME = "chaitali1513/netflix-clone"
+        IMAGE_NAME = "omkaraware/netflix-clone"
         IMAGE_TAG  = "${BUILD_NUMBER}"
 
         SONAR_PROJECT_KEY  = "netflix-clone"
@@ -214,7 +214,7 @@ pipeline {
         emailext(
             subject: "SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}",
             body: "Build Successful\n\nJob: ${JOB_NAME}\nBuild: ${BUILD_NUMBER}\n${BUILD_URL}",
-            to: "chaitalikale1512003@gmail.com"
+            to: "omkaraware1301@gmail.com"
         )
     }
 
@@ -222,7 +222,7 @@ pipeline {
         emailext(
             subject: "FAILED: ${JOB_NAME} #${BUILD_NUMBER}",
             body: "Build Failed\n\nJob: ${JOB_NAME}\nBuild: ${BUILD_NUMBER}\n${BUILD_URL}",
-            to: "chaitalikale1512003@gmail.com"
+            to: "omkaraware1301@gmail.com"
         )
     }
 
