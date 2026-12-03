@@ -4,180 +4,288 @@
 
 <img width="1536" height="1024" alt="Netflix-CICD-Workflow" src="https://raw.githubusercontent.com/omkarawaregithub/netflix-web-app/refs/heads/main/Netflix%20Web%20App%20DevSecOps%20Pipeline.png" />
 
+Project Overview
 
-##  Project Overview
+This project implements an end-to-end DevSecOps pipeline for a Netflix Clone web application. It automates the software delivery lifecycle, from source code management and code quality analysis to vulnerability scanning, containerization, and Kubernetes deployment.
 
-This project demonstrates a complete DevSecOps CI/CD pipeline for deploying a Netflix Clone application. The pipeline automates the entire software delivery process—from source code checkout to deployment on a Kubernetes cluster—while integrating security and quality checks at every stage.
+The pipeline integrates security scanning and code quality checks into the CI/CD process to help identify potential issues before deploying the application.
 
+The primary objective is to gain hands-on experience with industry-relevant DevOps tools, CI/CD automation, container orchestration, and DevSecOps practices.
 
-The objective of this project is to showcase practical implementation of DevSecOps tools and best practices used in real-world software development.
----
+Key Features
 
-## Features
+CI/CD Automation: Automated build and deployment using Jenkins.
 
-- Automated CI/CD pipeline using Jenkins
-- Source code management with GitHub
-- Static Code Analysis using SonarQube
-- Filesystem Vulnerability Scan using Trivy
-- Docker Image Build
-- Docker Image Vulnerability Scan
-- Docker Image Push to Docker Hub
-- Kubernetes (K3s) Deployment
-- Email notification after pipeline execution
-- Automated deployment with minimal manual intervention
----
+Source Code Management: Git and GitHub integration.
 
-## Tech Stack
+Code Quality: Static code analysis using SonarQube.
 
-| Category | Tools |
-|----------|-------|
-| Version Control | Git, GitHub |
-| CI/CD | Jenkins |
-| Code Quality | SonarQube |
-| Security Scanning | Trivy |
-| Containerization | Docker |
-| Container Registry | Docker Hub |
-| Orchestration | Kubernetes (K3s) |
-| Frontend | HTML, CSS, JavaScript |
-| Operating System | Ubuntu |
----
-##  Project Structure
-```
-Netflix-Clone/
+Security Scanning: Filesystem vulnerability scanning using Trivy.
+
+Containerization: Automated Docker image creation.
+
+Image Security: Vulnerability scanning of Docker images using Trivy.
+
+Container Registry: Automated image publishing to Docker Hub.
+
+Orchestration: Application deployment on Kubernetes (K3s).
+
+Notifications: Email alerts for pipeline execution status.
+
+Automation: End-to-end deployment with minimal manual intervention.
+
+Technology Stack
+
+Category
+
+Technology
+
+Version Control
+
+Git, GitHub
+
+CI/CD Automation
+
+Jenkins
+
+Code Quality
+
+SonarQube
+
+Security Scanning
+
+Trivy
+
+Containerization
+
+Docker
+
+Container Registry
+
+Docker Hub
+
+Container Orchestration
+
+Kubernetes (K3s)
+
+Frontend
+
+HTML, CSS, JavaScript
+
+Operating System
+
+Ubuntu Linux
+
+Project Structure
+
+Netflix-Web-APP/
 │
 ├── Jenkinsfile
 ├── index.html
 ├── index.css
 ├── index.js
 └── README.md
-```
----
-## CI/CD Pipeline Workflow
-```
-GitHub
-   │
-   ▼
-Jenkins Pipeline
-   │
-   ├── Checkout Source Code
-   ├── SonarQube Code Analysis
-   ├── Trivy Filesystem Scan
-   ├── Build Docker Image
-   ├── Trivy Docker Image Scan
-   ├── Push Image to Docker Hub
-   ├── Deploy to Kubernetes (K3s)
-   └── Send Email Notification
-```
----
-##  Pipeline Stages
 
-### 1. Source Code Checkout
-The latest code is pulled automatically from the GitHub repository.
+CI/CD Pipeline Architecture
 
-### 2. SonarQube Analysis
-Performs static code analysis to identify bugs, code smells, and maintainability issues.
+The pipeline follows an automated workflow:
 
-### 3. Trivy Filesystem Scan
-Scans the project files for known vulnerabilities before building the Docker image.
+       Developer
+           |
+           ▼
+       GitHub
+           |
+           ▼
+    Jenkins Pipeline
+           |
+           ▼
+    SonarQube Analysis
+           |
+           ▼
+    Trivy Filesystem Scan
+           |
+           ▼
+     Docker Image Build
+           |
+           ▼
+    Trivy Image Scan
+           |
+           ▼
+      Docker Hub Push
+           |
+           ▼
+    Kubernetes (K3s)
+           |
+           ▼
+    Application Deployment
+           |
+           ▼
+    Email Notification
 
-### 4. Docker Image Build
-Builds a Docker image of the application.
+Pipeline Stages
 
-### 5. Docker Image Scan
-Scans the generated Docker image using Trivy for vulnerabilities.
+1. Source Code Checkout
 
-### 6. Push to Docker Hub
-Uploads the verified Docker image to Docker Hub.
+Jenkins retrieves the latest application source code from the GitHub repository.
 
-### 7. Kubernetes Deployment
-Deploys the application to a K3s Kubernetes cluster.
+2. SonarQube Code Analysis
 
-### 8. Email Notification
-Sends build status notifications after every pipeline execution.
----
-##  Prerequisites
+SonarQube performs static code analysis to identify potential bugs, code smells, and maintainability issues.
 
-Before running this project, install:
+3. Trivy Filesystem Scan
 
-- Git
-- Docker
-- Jenkins
-- SonarQube
-- Trivy
-- kubectl
-- K3s Kubernetes
-- Docker Hub Account
----
-##  How to Run
+Trivy scans the project filesystem to detect known vulnerabilities in supported dependencies and files.
 
-### Clone Repository
+4. Docker Image Build
 
-```bash
-git clone https://github.com/omkarawaregithub/Netflix-Web-APP.git
-cd Netflix-Clone
-```
-### Configure Jenkins
+Jenkins builds a Docker image containing the Netflix Clone application.
 
-- Install required plugins
-- Configure SonarQube Server
-- Add Docker Hub Credentials
-- Configure Kubernetes access
-- Create Jenkins Pipeline Job
+5. Docker Image Vulnerability Scan
 
-### Run Pipeline
+Trivy scans the generated Docker image to identify known vulnerabilities in its packages and dependencies.
 
-Click **Build Now** in Jenkins.
+6. Push Image to Docker Hub
 
-The pipeline will automatically:
+The Docker image is published to Docker Hub for centralized storage and distribution.
 
-- Checkout code
-- Analyze code quality
-- Scan vulnerabilities
-- Build Docker image
-- Push image to Docker Hub
-- Deploy to Kubernetes
-- Send email notification
----
-##  Access Application
+7. Kubernetes Deployment
 
-After successful deployment, open:
-```
-http://<Jenkins-IP>:30080
-```
+The application is deployed to a Kubernetes (K3s) cluster using Kubernetes deployment resources.
+
+8. Email Notification
+
+Jenkins sends an email notification indicating the pipeline execution result.
+
+Prerequisites
+
+Make sure the following tools and services are available:
+
+Git and GitHub account
+
+Jenkins server
+
+Docker Engine
+
+SonarQube server
+
+Trivy
+
+Docker Hub account
+
+Kubernetes (K3s) cluster
+
+kubectl
+
+Ubuntu Linux environment
+
+Installation & Setup
+
+1. Clone the Repository
+
+git clone https://github.com/omkarawaregithub/netflix-web-app.git
+
+cd netflix-web-app
+
+2. Configure Jenkins
+
+Install the required Jenkins plugins.
+
+Configure GitHub repository integration.
+
+Configure the SonarQube server and authentication token.
+
+Configure Docker Hub credentials.
+
+Install and configure Trivy.
+
+Configure Kubernetes cluster access.
+
+Configure Jenkins email notification settings.
+
+Create a Jenkins Pipeline job using the repository's Jenkinsfile.
+
+3. Execute the Pipeline
+
+Start the pipeline using Build Now in Jenkins.
+
+Jenkins will automatically execute the configured stages:
+
+Checkout source code.
+
+Perform SonarQube analysis.
+
+Run Trivy filesystem scan.
+
+Build the Docker image.
+
+Scan the Docker image.
+
+Push the image to Docker Hub.
+
+Deploy the application to Kubernetes.
+
+Send email notifications.
+
+Access the Deployed Application
+
+After successful deployment, access the application using the Kubernetes node's IP address and configured NodePort.
+
+http://<K3S-NODE-IP>:30080
+
 Example:
-```
+
 http://192.168.1.100:30080
-```
----
 
-## Security Checks
+Note: Ensure that the Kubernetes Service is configured with NodePort 30080 and the required network access is allowed.
 
-✔ SonarQube Static Code Analysis
+Security Integration
 
-✔ Trivy Filesystem Scan
+Security is integrated into multiple stages of the pipeline.
 
-✔ Trivy Docker Image Scan
+Tool
 
-These checks help identify security vulnerabilities before deployment.
----
+Purpose
 
-## Learning Outcomes
+SonarQube
 
-Through this project, I gained practical experience in:
+Static code quality analysis
 
-- Building CI/CD pipelines
-- DevSecOps practices
-- Docker containerization
-- Kubernetes deployment
-- Security scanning using Trivy
-- Code quality analysis using SonarQube
-- Jenkins pipeline automation
----
+Trivy Filesystem
 
-## Author
+Filesystem vulnerability scanning
 
-**Omkar Aware**
+Trivy Image Scan
 
-Aspiring DevSecOps Engineer passionate about CI/CD automation, Cloud, Docker, Kubernetes, and DevSecOps.
+Docker image vulnerability scanning
 
----
+These integrations help identify potential security and quality issues before application deployment.
+
+Learning Outcomes
+
+Through this hands-on project, I gained practical experience in:
+
+Designing and implementing Jenkins CI/CD pipelines.
+
+Integrating SonarQube into automated workflows.
+
+Performing filesystem and container image security scans.
+
+Building and managing Docker images.
+
+Publishing container images to Docker Hub.
+
+Deploying applications on Kubernetes using K3s.
+
+Managing Linux-based DevOps environments.
+
+Automating deployment notifications through Jenkins.
+
+Author
+
+Omkar Aware
+
+Aspiring DevOps / DevSecOps Engineer
+
+Interested in CI/CD Automation, AWS Cloud, Linux, Docker, Kubernetes, Infrastructure Automation, and DevSecOps.
+
+GitHub: @omkarawaregithub
